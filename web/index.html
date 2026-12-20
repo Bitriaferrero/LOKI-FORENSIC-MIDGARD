@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="LOKI_FORENSIC — auditoría local de cuentas y estado del equipo">
+  <title>LOKI_FORENSIC · auditoría local</title>
+  <script src="theme-init.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="brand" role="button" tabindex="0" title="Volver al resumen">
+        <div class="brand-mark" aria-hidden="true">▚</div>
+        <div>
+          <h1>LOKI<span>_FORENSIC</span></h1>
+          <p>auditoría de cuentas · estado del equipo</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Vistas">
+        <button class="nav-btn active" data-view="overview" type="button">Resumen</button>
+        <button class="nav-btn" data-view="accounts" type="button">Cuentas</button>
+        <button class="nav-btn" data-view="logins" type="button">Accesos</button>
+        <button class="nav-btn" data-view="integrity" type="button">Integridad</button>
+        <button class="nav-btn" data-view="hardening" type="button">Hardening</button>
+        <button class="nav-btn" data-view="bestpractices" type="button">Buenas prácticas</button>
+        <button class="nav-btn" data-view="web" type="button">Servicios</button>
+        <button class="nav-btn" data-view="forensic" type="button">Forense</button>
+        <button class="nav-btn" data-view="timeline" type="button">Cronología</button>
+        <button class="nav-btn" data-view="mapa" type="button">Mapa</button>
+        <button class="nav-btn" data-view="findings" type="button">Hallazgos</button>
+        <button class="nav-btn" data-view="history" type="button">Historial</button>
+      </nav>
+
+      <div class="top-meta" id="top-meta" aria-live="polite"></div>
+
+      <div class="top-actions">
+        <button class="btn primary" id="audit-btn" data-action="open-audit" type="button">Auditar</button>
+        <button class="icon-btn" id="theme-btn" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Equipo e historial">
+        <div id="side-host" class="side-host">
+          <div class="side-empty">Cargando estado…</div>
+        </div>
+        <div class="side-section">
+          <div class="side-title">
+            <span>Equipos</span>
+            <span class="side-title-meta" id="hosts-count">0</span>
+          </div>
+          <div id="host-list" class="history-list"></div>
+        </div>
+        <div class="side-note" id="side-note"></div>
+      </aside>
+
+      <section class="detail" id="view" aria-live="polite">
+        <div class="empty">
+          <div class="glyph">▚</div>
+          <h2>LOKI_FORENSIC</h2>
+          <p>Conectando con el servidor local…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>LOKI_FORENSIC · auditoría local · sin telemetría</span>
+      <span id="foot-meta"></span>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h2 id="modal-title">Detalle</h2>
+        <button class="icon-btn" id="modal-close" data-action="close-modal" type="button" aria-label="Cerrar">✕</button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

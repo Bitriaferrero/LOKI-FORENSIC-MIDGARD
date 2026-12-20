@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+data/*.db
+data/*.db-*
+data/audits/*
+data/tmp/*
+!data/tmp/.gitkeep
+.DS_Store
+
+# Estado local y secretos: nunca se suben
+data/export.key
+data/*.log
+data/*.out
+data/*.pid
+data/ssh_known_hosts
+
+# Fuentes descargadas que se pueden regenerar con ./run.sh geoip
+data/countries-source.json
+data/world-source.geojson
